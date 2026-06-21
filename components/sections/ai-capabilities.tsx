@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Brain, Bot, Workflow, Search, LineChart, MessageSquare, Building2, Shield } from 'lucide-react'
+import { FadeIn } from '@/components/ui/fade-in'
 
 const capabilities = [
   { icon: Brain, title: 'AI Consulting', description: 'Strategic AI adoption and implementation roadmaps for enterprises.' },
@@ -16,49 +17,31 @@ const capabilities = [
 
 export default function AICapabilities() {
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-muted/20 via-transparent to-muted/20" />
-      <div className="relative max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
-          >
-            AI <span className="text-gradient">Capabilities</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-muted-foreground max-w-2xl mx-auto"
-          >
+    <section className="py-24 sm:py-28 relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-muted/20 via-transparent to-muted/20 pointer-events-none" />
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <FadeIn className="text-center mb-14">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+            AI Capabilities
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
             End-to-end AI solutions from strategy through implementation
-          </motion.p>
-        </div>
+          </p>
+        </FadeIn>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {capabilities.map((cap, i) => {
             const Icon = cap.icon
             return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="group relative"
-              >
-                <div className="glass rounded-2xl p-6 h-full hover:bg-muted/30 transition-colors cursor-default">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <Icon size={24} className="text-primary" />
+              <FadeIn key={cap.title} delay={i * 0.05}>
+                <div className="relative p-5 rounded-xl border border-border/60 bg-card hover:border-border hover:shadow-sm transition-all duration-200 h-full">
+                  <div className="w-10 h-10 rounded-lg bg-primary/8 flex items-center justify-center mb-3">
+                    <Icon size={20} className="text-primary" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">{cap.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{cap.description}</p>
+                  <h3 className="text-sm font-semibold mb-1.5">{cap.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{cap.description}</p>
                 </div>
-              </motion.div>
+              </FadeIn>
             )
           })}
         </div>

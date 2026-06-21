@@ -6,13 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint app/ components/ lib/ types/ sanity/"
+    "lint": "eslint app/ components/ lib/ types/"
   },
   "dependencies": {
-    "@hookform/resolvers": "^5.0.1",
-    "@portabletext/react": "^3.2.1",
-    "@sanity/client": "^6.28.4",
-    "@sanity/image-url": "^1.1.0",
     "@vercel/analytics": "^1.5.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -21,9 +17,7 @@
     "next": "16.2.6",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-hook-form": "^7.55.0",
     "resend": "^4.2.0",
-    "sanity": "^3.82.0",
     "tailwind-merge": "^3.2.0",
     "zod": "^3.24.4"
   },

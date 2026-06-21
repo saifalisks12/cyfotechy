@@ -1,7 +1,7 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { Search, Lightbulb, Code, Rocket, BarChart3 } from 'lucide-react'
+import { FadeIn } from '@/components/ui/fade-in'
 
 const steps = [
   { icon: Search, title: 'Discover', description: 'Deep dive into your business, challenges, and opportunities.' },
@@ -13,52 +13,34 @@ const steps = [
 
 export default function ProcessTimeline() {
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
-          >
-            Our <span className="text-gradient">Process</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-muted-foreground max-w-2xl mx-auto"
-          >
+    <section className="py-24 sm:py-28">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <FadeIn className="text-center mb-14">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+            Our Process
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
             A proven methodology for delivering exceptional results
-          </motion.p>
-        </div>
+          </p>
+        </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-5 gap-6">
           {steps.map((step, i) => {
             const Icon = step.icon
             return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="text-center relative"
-              >
+              <FadeIn key={step.title} delay={i * 0.08} className="text-center relative">
                 {i < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-px bg-gradient-to-r from-primary/50 to-transparent" />
+                  <div className="hidden sm:block absolute top-8 left-[60%] w-[80%] h-px bg-border" aria-hidden="true" />
                 )}
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center mx-auto mb-4">
-                  <Icon size={28} className="text-primary" />
+                <div className="w-14 h-14 rounded-xl bg-primary/8 flex items-center justify-center mx-auto mb-3">
+                  <Icon size={24} className="text-primary" />
                 </div>
-                <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold mb-3">
+                <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-bold mb-2.5">
                   {i + 1}
                 </div>
-                <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
-              </motion.div>
+                <h3 className="text-sm font-semibold mb-1.5">{step.title}</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed max-w-[200px] mx-auto">{step.description}</p>
+              </FadeIn>
             )
           })}
         </div>

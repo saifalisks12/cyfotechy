@@ -1,71 +1,91 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle, Microscope } from 'lucide-react'
+import { ArrowRight, CheckCircle, Microscope, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-
-const features = [
-    { title: 'Equity Research Reports', description: 'In-depth equity research with financial modeling and valuation analysis.' },
-    { title: 'Market Analysis', description: 'Comprehensive market sizing, segmentation, and trend analysis.' },
-    { title: 'Competitive Intelligence', description: 'Deep-dive competitive analysis and strategic positioning assessments.' },
-    { title: 'Industry Research', description: 'Sector-specific research reports and industry landscape analysis.' },
-    { title: 'Investment Research', description: 'Pre-investment due diligence and opportunity assessment.' },
-    { title: 'Financial Modeling', description: 'Complex financial models for valuation, forecasting, and scenario analysis.' }
-]
+import { FadeIn } from '@/components/ui/fade-in'
+import { services } from '@/data/services'
 
 export default function ResearchPage() {
+  const service = services.find((s) => s.slug === 'research')!
+
   return (
     <main>
-      <section className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-muted/20 via-transparent to-transparent" />
-        <div className="relative max-w-7xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center mb-6">
-              <Microscope size={28} className="text-primary" />
+      <section className="pt-28 pb-16 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-muted/20 via-transparent to-transparent pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <Link href="/services" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors mb-8">
+            <ArrowLeft size={14} /> All Services
+          </Link>
+          <FadeIn>
+            <div className="max-w-3xl">
+              <div className="w-12 h-12 rounded-lg bg-primary/8 flex items-center justify-center mb-5">
+                <Microscope size={24} className="text-primary" />
+              </div>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">{service.title}</h1>
+              <p className="text-base text-muted-foreground mb-7 max-w-xl">{service.description}</p>
+              <div className="flex gap-3">
+                <Link href="/contact"><Button size="lg">Get Started <ArrowRight size={18} /></Button></Link>
+                <Link href="/services"><Button variant="outline" size="lg">All Services</Button></Link>
+              </div>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
-              <span className="text-gradient">Research</span>
-            </h1>
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl">Equity research, market analysis, competitive intelligence, and due diligence.</p>
-            <div className="flex gap-4">
-              <Link href="/contact"><Button size="lg">Get Started <ArrowRight size={18} /></Button></Link>
-              <Link href="/services"><Button variant="outline" size="lg">All Services</Button></Link>
-            </div>
-          </motion.div>
+          </FadeIn>
         </div>
       </section>
 
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-muted/20">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Our <span className="text-gradient">Capabilities</span></h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-                <div className="glass rounded-2xl p-6 h-full">
-                  <div className="flex items-start gap-4">
-                    <CheckCircle size={20} className="text-primary mt-1 flex-shrink-0" />
+      {service.features && (
+        <section className="py-20 bg-muted/30">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <FadeIn className="text-center mb-12">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Our Capabilities</h2>
+            </FadeIn>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {service.features.map((f, i) => (
+                <FadeIn key={f.title} delay={i * 0.04}>
+                  <div className="p-5 rounded-xl border border-border/60 bg-card h-full flex items-start gap-3">
+                    <CheckCircle size={18} className="text-primary mt-0.5 flex-shrink-0" />
                     <div>
-                      <h3 className="font-semibold mb-1">{f.title}</h3>
-                      <p className="text-sm text-muted-foreground">{f.description}</p>
+                      <h3 className="text-sm font-semibold mb-0.5">{f.title}</h3>
+                      <p className="text-xs text-muted-foreground">{f.description}</p>
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </FadeIn>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">Ready to Get Started?</h2>
-            <p className="text-muted-foreground mb-8 max-w-xl mx-auto">Let&apos;s discuss how our research can help your organization achieve its goals.</p>
+      {service.process && (
+        <section className="py-20">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <FadeIn className="text-center mb-12">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Our Process</h2>
+            </FadeIn>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {service.process.map((step) => (
+                <FadeIn key={step.step} delay={step.step * 0.08}>
+                  <div className="text-center">
+                    <div className="w-12 h-12 rounded-xl bg-primary/8 flex items-center justify-center mx-auto mb-3">
+                      <span className="text-primary font-bold text-sm">{step.step}</span>
+                    </div>
+                    <h3 className="text-sm font-semibold mb-1.5">{step.title}</h3>
+                    <p className="text-xs text-muted-foreground">{step.description}</p>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="py-20 bg-muted/30">
+        <div className="max-w-4xl mx-auto text-center px-5 sm:px-8 lg:px-10">
+          <FadeIn>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Ready to Get Started?</h2>
+            <p className="text-muted-foreground mb-7 max-w-md mx-auto">Let&apos;s discuss how our research services can help your organization achieve its goals.</p>
             <Link href="/contact"><Button size="xl">Schedule a Consultation <ArrowRight size={18} /></Button></Link>
-          </motion.div>
+          </FadeIn>
         </div>
       </section>
     </main>

@@ -1,22 +1,10 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
-import { createClient } from '@sanity/client'
 
 function getResend() {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) return null
   return new Resend(apiKey)
-}
-
-function getSanityClient() {
-  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || !process.env.NEXT_PUBLIC_SANITY_DATASET) return null
-  return createClient({
-    projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
-    dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
-    apiVersion: '2024-03-01',
-    token: process.env.SANITY_API_TOKEN,
-    useCdn: false,
-  })
 }
 
 export async function POST(req: Request) {
@@ -28,30 +16,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: 'Missing required fields' }, { status: 400 })
     }
 
-    // Save to Sanity
-    const sanityClient = getSanityClient()
-    if (sanityClient) {
-      try {
-        await sanityClient.create({
-          _type: 'lead',
-          name,
-          email,
-          company: company || '',
-          industry: industry || '',
-          service: service || '',
-          budget: budget || '',
-          timeline: timeline || '',
-          requirements: requirements || '',
-          source: 'chatbot',
-          status: 'new',
-          createdAt: new Date().toISOString(),
-        })
-      } catch (e) {
-        console.error('Failed to save lead to Sanity:', e)
-      }
-    }
-
-    // Send email
     const resend = getResend()
     if (resend) {
       const rows = [
