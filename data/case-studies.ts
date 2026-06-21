@@ -1,0 +1,55 @@
+import type { CaseStudy } from '@/types'
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: '1',
+    slug: 'ai-investment-research-platform',
+    title: 'AI-Powered Investment Research Platform',
+    client: 'Leading Investment Firm',
+    industry: 'Financial Services',
+    shortDescription: 'Built an AI-powered platform that processes earnings calls and SEC filings, reducing research time by 70%.',
+    challenge: 'The client needed to process thousands of earnings calls and SEC filings weekly but their manual research process was slow and inconsistent.',
+    solution: 'We developed a custom AI platform using NLP and LLMs to automatically process, analyze, and summarize financial documents, with a RAG system for instant querying.',
+    technologyStack: ['GPT-4', 'LangChain', 'Pinecone', 'Next.js', 'Python', 'AWS'],
+    results: '70% reduction in research time, 95% accuracy in key insight extraction, processing 10,000+ documents weekly.',
+    metrics: [
+      { label: 'Research Time Reduction', value: '70%' },
+      { label: 'Documents Processed/Week', value: '10,000+' },
+      { label: 'Insight Accuracy', value: '95%' },
+    ],
+  },
+  {
+    id: '2',
+    slug: 'saas-platform-migration',
+    title: 'Enterprise SaaS Platform Migration',
+    client: 'Mid-Market Tech Company',
+    industry: 'Technology',
+    shortDescription: 'Migrated a legacy monolith to a modern microservices architecture on AWS.',
+    challenge: 'The client was running on outdated infrastructure that couldn\'t scale, with frequent outages and slow deployment cycles.',
+    solution: 'We architected and implemented a migration to microservices on AWS with Kubernetes, implementing CI/CD and automated testing.',
+    technologyStack: ['AWS', 'Kubernetes', 'Docker', 'Node.js', 'PostgreSQL', 'Terraform'],
+    results: '99.99% uptime, 10x faster deployments, 60% reduction in infrastructure costs.',
+    metrics: [
+      { label: 'Uptime', value: '99.99%' },
+      { label: 'Deployment Speed', value: '10x' },
+      { label: 'Cost Reduction', value: '60%' },
+    ],
+  },
+  {
+    id: '3',
+    slug: 'market-intelligence-dashboard',
+    title: 'Real-Time Market Intelligence Dashboard',
+    client: 'Global Investment Bank',
+    industry: 'Financial Services',
+    shortDescription: 'Built a real-time market intelligence platform with AI-driven insights and predictive analytics.',
+    challenge: 'The bank needed a unified platform to aggregate market data from multiple sources and deliver actionable intelligence to their trading desk.',
+    solution: 'We built a real-time dashboard using streaming data pipelines, AI-powered analytics, and interactive visualizations.',
+    technologyStack: ['Apache Kafka', 'Python', 'React', 'D3.js', 'TimescaleDB', 'AWS'],
+    results: 'Real-time insights across 50+ markets, 40% faster decision-making, consolidated 20+ data sources.',
+    metrics: [
+      { label: 'Markets Monitored', value: '50+' },
+      { label: 'Decision Speed', value: '+40%' },
+      { label: 'Data Sources', value: '20+' },
+    ],
+  },
+]
